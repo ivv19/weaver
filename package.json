@@ -1,0 +1,16 @@
+{
+  "name": "weaver-three-lanterns",
+  "private": true,
+  "description": "Offline 2D browser adventure with a weaving and piecework system",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/chapter.cjs tests/piecework.cjs",
+    "test:flight": "node tests/flight.cjs",
+    "test:playthrough": "node tests/playthrough.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

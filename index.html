@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>织界 · 三盏归灯</title>
+<link rel="stylesheet" href="theatre.css">
+<main id="game">
+  <canvas id="loom" width="1672" height="941" tabindex="0" aria-label="织界，手绘平台冒险"></canvas>
+  <div id="splash" role="status">织　界</div>
+  <section id="cover" hidden>
+    <h1>织界</h1>
+    <div class="subtitle">下 班 铃 之 前</div>
+    <div id="start">
+      <button id="resume" class="primary" hidden><img src="vendor/play.svg" alt="">继续旅程</button>
+      <button id="begin" class="primary"><img src="vendor/play.svg" alt="">开始上工</button>
+      <button id="flight" title="三盏归灯 · 独立试飞"><img src="vendor/wind.svg" alt="">风谷试飞</button>
+    </div>
+  </section>
+  <div id="instruments" hidden>
+    <div id="act"></div>
+    <div id="counter"></div>
+    <span id="falls" hidden></span>
+  </div>
+  <div id="lights" hidden><span></span><span></span><span></span><b></b></div>
+  <aside id="ticket" aria-label="计件工票" hidden>
+    <span title="已做成的衣服"><img src="vendor/shirt.svg" alt="成衣"><b id="pieces"></b><i id="stitch"></i></span>
+    <span id="purse" title="剩余工钱"><img src="vendor/coins.svg" alt="工钱"><b id="balance"></b></span>
+    <div id="pace"><div id="thread"><i></i></div><span id="timeLeft"></span></div>
+    <button id="relieve" title="替班 7 秒（F）" aria-label="替班，花四枚工钱换七秒"><img src="vendor/hourglass.svg" alt=""><kbd>F</kbd>替班 <span>−4</span></button>
+    <output id="receipt" hidden></output>
+  </aside>
+  <div id="tools" hidden>
+    <button id="skip" hidden title="跳过序幕（空格）">跳过<img src="vendor/skip-forward.svg" alt=""></button>
+    <button id="sound" title="静音" aria-label="静音" aria-pressed="false"><img src="vendor/volume-2.svg" alt=""></button>
+    <button id="fullscreen" title="全屏" aria-label="全屏"><img src="vendor/maximize.svg" alt=""></button>
+    <button id="notebook" title="织工手记（H）" aria-label="织工手记" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></button>
+    <button id="pause" title="暂停" aria-label="暂停" hidden><img src="vendor/pause.svg" alt=""></button>
+  </div>
+  <p id="dialogue" hidden></p>
+  <p id="prompt" role="status" hidden></p>
+  <div id="sync" hidden>趁现在送梭　免催工 4 秒<i></i></div>
+  <button id="knot" title="红线弹跳（Q）" hidden><b>Q</b><span>弹线</span></button>
+  <button id="gesture" hidden><img src="vendor/hand.svg" alt=""><span>E</span></button>
+  <button id="lastThread" data-key="KeyQ" hidden>长按再织一梭</button>
+  <section id="interlude" hidden>
+    <h2>暂　停</h2>
+    <div id="ledger"></div>
+    <section id="guide" hidden>
+      <h3>织工手记</h3>
+      <div id="directions"></div>
+    </section>
+    <button id="return"><img src="vendor/play.svg" alt="">继续</button>
+    <button id="help">操作指引</button>
+    <button id="retry"><img src="vendor/rotate-ccw.svg" alt="">回到岸边</button>
+    <label><input type="checkbox" id="ease">舒缓模式</label>
+    <button id="home"><img src="vendor/house.svg" alt="">回到标题</button>
+  </section>
+  <section id="credits" hidden>
+    <h2 id="endTitle"></h2>
+    <div id="count"></div>
+    <div id="together" hidden></div>
+    <div class="choices">
+      <button id="revisit"><img src="vendor/rotate-ccw.svg" alt="">重选最后一梭</button>
+      <button id="again"><img src="vendor/house.svg" alt="">回到标题</button>
+    </div>
+  </section>
+  <div id="steer" hidden>
+    <button data-key="KeyW" title="抬帆" aria-label="抬帆"><img src="vendor/arrow-up.svg" alt=""></button>
+    <button data-key="KeyS" title="压帆" aria-label="压帆"><img src="vendor/arrow-up.svg" alt=""></button>
+  </div>
+  <div id="pad" hidden>
+    <button data-key="KeyA" aria-label="左"><img src="vendor/chevron-right.svg" alt=""></button>
+    <button data-key="KeyD" aria-label="右"><img src="vendor/chevron-right.svg" alt=""></button>
+    <button data-key="Space" aria-label="跳"><img src="vendor/arrow-up.svg" alt=""></button>
+  </div>
+</main>
+<script src="vendor/sat.js" defer></script>
+<script src="score.js" defer></script>
+<script src="chapter-2d.js" defer></script>
+<script src="actors.js" defer></script>
+<script src="river-view.js" defer></script>
+<script src="tapestry.js" defer></script>
+<script src="piecework.js" defer></script>
+<script src="prologue.js" defer></script>
+<script src="pigment.js" defer></script>
+<script src="daydream.js" defer></script>
+<script src="finale.js" defer></script>
+<script src="guide.js" defer></script>
+<script src="theatre.js" defer></script>
+<script src="weft.js" defer></script>
+<script src="loom.js" defer></script>
+</html>
