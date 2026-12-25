@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Weaver is an offline 2D browser game built with JavaScript, Canvas 2D, and Web Audio. It combines side-scrolling movement with pointer-driven weaving.
+Weaver is an offline, side-scrolling browser game about getting a child across a flooded river while keeping a loom running. Move and jump with one hand and guide the shuttle with the other. A completed pass can extend a broken bridge and recharge a thread that catches you mid-fall.
 
 ![Gameplay screenshot of the glider in Wind Valley](docs/wind-valley.png)
 
@@ -14,7 +14,32 @@ Weaver is an offline 2D browser game built with JavaScript, Canvas 2D, and Web A
 
 The game interface is in Simplified Chinese. Playing requires a browser with Canvas 2D, pointer events, and Web Audio for sound. All runtime assets ship in the checkout and the game runs offline. On a touchscreen, use landscape orientation and the on-screen controls. The prologue contains an air raid, brief flashes and camera movement. Press **Space** during the prologue to skip or **M** to mute.
 
-### Controls
+## From the loom to the river
+
+**Make the first pass.** Look for the gold ring opposite the shuttle. Follow a straight guide for plain weave. For twill, follow the bend into the next channel and release inside the ring. If you miss, press **R** at the loom to bring the shuttle back.
+
+| Following a twill pattern | Taking the ferry in the second valley |
+| --- | --- |
+| ![The gold thread bends between channels on the loom](docs/images/loom.webp) | ![Both characters on a boat with the working loom below the river](docs/images/raft.webp) |
+| Switch channels at the bend and finish the pass at the far ring. | Fold the sail, land on the boat and wait for the next jump. |
+
+**Cross the gap.** Finish a pass at the broken bridge and watch where the new section appears before jumping. If you jump too soon, press **Q** to spend a red-thread jump. Even with an empty charge, you can press **Q** while falling and finish a pass within half a second to catch yourself.
+
+**Work with the child.** At the gate, wait until the child slips through and pulls the rope taut, then hold **E** to help. In the second valley, hold **Space** to stay on the upper route or release it to drop toward the ferry. Each lantern you light changes which paper boats glow in the final painting.
+
+## Reading the work ticket
+
+| Event | Effect |
+| --- | --- |
+| Complete a pass | Add 6 seconds to the work clock, up to 12 seconds. If overdue, up to 3 seconds of the refill go toward the delay. Holding the shuttle still earns no time. |
+| Complete a pair of passes | Finish one garment and earn 3 coins. |
+| Run out of time | The flood speeds up. Lose 1 coin after 4 seconds overdue, then 1 every 6 seconds. The balance never falls below zero. |
+| Hire cover | Spend 4 coins to freeze the clock for 7 seconds. Work must be active and the previous relief period must have ended. |
+| Synchronize with the child | Finish a pass while launching a paper boat or collecting the gold thread to earn 4 seconds of relief. |
+
+For example, four passes from a fresh start earn 6 coins for two garments if there are no deductions. Hiring cover once leaves 2 coins. Movement continues during those seven seconds, so you can spend them lining up a jump.
+
+## Controls
 
 | Action | Keyboard and pointer |
 | --- | --- |
@@ -26,7 +51,15 @@ The game interface is in Simplified Chinese. Playing requires a browser with Can
 | Cover the loom | Press **F** or use the work ticket to spend 4 coins for 7 seconds of relief. |
 | Pause, help, retry and mute | **Esc** pauses, **H** opens the guide when available, **R** resets the shuttle or returns to the riverbank checkpoint, and **M** toggles audio. |
 
+## Checkpoints and retries
+
+Press **Esc** to inspect the ledger or enable assist mode. The browser stores the checkpoint, shuttle count, work ticket and collectibles locally. **继续旅程** resumes at the saved riverbank. Starting a new story with **开始上工** clears the previous save.
+
+If Continue is missing after reopening the game, check that you used the same browser profile and file location. Some browsers restrict storage for local HTML files. Clearing site data also removes progress.
+
 ## Implementation
+
+To follow one action through both systems, start with [shuttle gestures](weft.js), then inspect [piecework](piecework.js) and [the river course](chapter-2d.js). The clock charges only the overdue fraction of a frame. With 0.01 seconds left at the start of a 0.03-second update, the ledger records 0.02 seconds of delay. The [piecework tests](tests/piecework.cjs) exercise that logic independently of drawing the scene.
 
 | Component | Responsibility |
 | --- | --- |
